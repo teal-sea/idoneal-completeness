@@ -147,7 +147,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "idoneal-completeness",
+ "name": "«idoneal-completeness»",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }
