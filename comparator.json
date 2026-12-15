@@ -1,0 +1,6 @@
+{
+  "challenge_module": "IdonealChallenge",
+  "solution_module": "IdonealSolution",
+  "theorem_names": ["Idoneal.idoneal_numbers_completeness"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

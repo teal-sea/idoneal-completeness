@@ -1,0 +1,49 @@
+name = "idoneal-completeness"
+version = "0.1.0"
+description = "Lean 4 proof that Euler's list of 65 idoneal numbers is complete"
+license = "Apache-2.0"
+defaultTargets = ["IdonealCompleteness", "IdonealChallenge", "IdonealSolution"]
+platformIndependent = true
+
+# The proofs in IdonealCompleteness/ were developed and checked under these options; they are
+# the package-level options of the pinned leanprover-community/riemann-hypothesis dependency.
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+pp.unicode.fun = true
+maxHeartbeats = 200000
+
+# Dependencies. Every revision is a full commit SHA. Mathlib and TauCeti are the exact revisions
+# in the lake-manifest.json of the pinned GRH commit, so that all three agree.
+[[require]]
+name = "GRH"
+git = "https://github.com/leanprover-community/riemann-hypothesis"
+rev = "a958c7e2a0d77c4e61c2c0c28ce2629e7e5f4c1e"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
+
+# The 27 proof modules: exactly IdonealCompleteness.*, nothing else.
+[[lean_lib]]
+name = "IdonealCompleteness"
+globs = ["IdonealCompleteness.+"]
+
+# Comparator Challenge and Solution: one module each, with names that no dependency uses
+# (the GRH dependency owns the top-level names Lib, New, Main, Statements, Challenge, scripts).
+[[lean_lib]]
+name = "IdonealChallenge"
+roots = ["IdonealChallenge"]
+
+[[lean_lib]]
+name = "IdonealSolution"
+roots = ["IdonealSolution"]

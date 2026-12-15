@@ -1,0 +1,30 @@
+idoneal-completeness
+Copyright 2026 teal-sea
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material in this repository
+
+* IdonealChallenge.lean and IdonealCompleteness/Defs.lean contain the definitions `IsIdoneal` and
+  `knownIdonealNumbers` and (in IdonealChallenge.lean) the statement of `idoneal_numbers_completeness`,
+  taken from FormalConjectures/Wikipedia/IdonealCompleteness.lean in
+  https://github.com/google-deepmind/formal-conjectures at commit
+  6bc2f7490a49cc0258406ffb675483f4318a04b5, with changes (attributes, helper and test lemmas and
+  docstring prose removed; new docstrings). Copyright 2026 The Formal Conjectures Authors,
+  Apache License, Version 2.0.
+
+Dependencies (used through Lake, not copied into this repository), all pinned by full commit SHA
+in lake-manifest.json:
+
+* Lean 4 (https://github.com/leanprover/lean4), Apache License, Version 2.0.
+* Mathlib (https://github.com/leanprover-community/mathlib4) and its dependencies batteries, aesop,
+  Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible, Apache License, Version 2.0;
+  Cli (https://github.com/leanprover/lean4-cli), MIT License.
+* TauCeti (https://github.com/TauCetiProject/TauCeti), Apache License, Version 2.0 (LICENSE file
+  of the pinned revision).
+* GRH, https://github.com/leanprover-community/riemann-hypothesis, Apache License, Version 2.0,
+  Copyright 2026 Anthropic, PBC (NOTICE file of the pinned revision). Its NOTICE states that it
+  is a rewriting of Levent Alpöge's Lean proof. This repository uses its theorem
+  `LFunction_eq_zero_re_of_isPrimitive` and nothing else from it.
+* literature-links (https://github.com/mathlib-initiative/literature-links), Apache License,
+  Version 2.0; a dependency of GRH only.

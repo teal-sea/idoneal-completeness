@@ -1,0 +1,7 @@
+module
+
+import IdonealCompleteness.Completeness
+
+#print axioms Idoneal.idoneal_numbers_completeness
+#print axioms Idoneal.idoneal_numbers_completeness_of_grh
+#print axioms Idoneal.idoneal_mem_known_of_le_144M

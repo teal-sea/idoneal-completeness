@@ -1,0 +1,154 @@
+# formalization.yaml v0.4 (https://github.com/mathlib-initiative/formalization.yaml)
+version: "v0.4"
+
+project:
+  name: "Completeness of Euler's list of 65 idoneal numbers (using a formalised GRH)"
+  description: >-
+    Lean 4 formalization that Euler's list of 65 idoneal numbers is complete. A natural number n
+    is idoneal here if n > 0 and n is not of the form ab + bc + ac with natural numbers
+    0 < a < b < c; the main theorem Idoneal.idoneal_numbers_completeness states that every idoneal
+    n lies in the explicit 65-element list. The statement has no hypothesis. The proof splits at
+    n = 144,000,000. For n up to 144,000,000 it is a finite sieve over residue classes whose
+    certificates are checked by plain kernel reduction (decide +kernel; no native_decide). For
+    n above 144,000,000 it combines an elementary inert-prime argument (an idoneal n makes every
+    odd prime p with p^2 <= n and p not dividing n inert in Q(sqrt(-n))) with an explicit
+    smoothed zero-sum estimate for the associated odd primitive quadratic Dirichlet character,
+    which contradicts the Generalized Riemann Hypothesis for Dirichlet L-functions. GRH is not
+    proved in this repository: it is taken from the pinned external formalization
+    leanprover-community/riemann-hypothesis (theorem LFunction_eq_zero_re_of_isPrimitive), so the
+    unconditional theorem is only as strong as that dependency. The repository also contains the
+    version conditional on GRH as an explicit hypothesis. No novelty or priority is claimed: the
+    theorem is known (Weinberger 1973, conditional on GRH) and this is a formalization of the
+    statement by a different route.
+  authors:
+    - "teal-sea"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "teal-sea"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11E16", "11R29", "11M26"]
+
+sources:
+  - title: "Idoneal numbers completeness (formal-conjectures, Wikipedia/IdonealCompleteness.lean)"
+    type: "other"
+    id: "google-deepmind/formal-conjectures@6bc2f7490a49cc0258406ffb675483f4318a04b5"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/6bc2f7490a49cc0258406ffb675483f4318a04b5/FormalConjectures/Wikipedia/IdonealCompleteness.lean"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    note: >-
+      The Challenge statement (IsIdoneal, knownIdonealNumbers, idoneal_numbers_completeness) is the
+      statement of this entry, audited against the file at the stated commit, where the theorem
+      is left as sorry. Only the statement is reused.
+  - title: "Exponents of the class groups of complex quadratic fields"
+    type: "paper"
+    authors:
+      - "P. J. Weinberger"
+    location: "Acta Arith. 22 (1973), 117-124"
+    relationship: "independently-proves"
+    note: >-
+      Weinberger proved, assuming GRH, that the class group of Q(sqrt(-d)) does not have exponent
+      2 once d > 5460 (cited as in the formal-conjectures entry). The Lean proof here does not
+      formalise his argument. It reaches the completeness statement by a different route (finite
+      sieve plus an explicit zero-sum contradiction with GRH). The relationship is recorded as
+      independently-proves for the same result; no priority is claimed.
+  - title: "Idoneal numbers and some generalizations"
+    type: "paper"
+    authors:
+      - "E. Kani"
+    location: "Ann. Sci. Math. Quebec 35 (2011), 197-227"
+    relationship: "background"
+    note: >-
+      Cited as in the formal-conjectures entry for the deduction of completeness of the list from
+      the class group statement (Corollary 23). That deduction is not formalised here; the
+      elementary characterisation by ab + bc + ac is used as the definition.
+  - title: "Note on the Riemann Hypothesis"
+    type: "other"
+    authors:
+      - "L. Alpöge"
+    location: "https://alpo.ge/remark.pdf"
+    relationship: "background"
+    note: >-
+      Cited as in the formal-conjectures entry as the source of GRH. Not read or verified by the
+      preparers of this repository; GRH enters only through the pinned dependency below.
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/riemann-hypothesis/tree/a958c7e2a0d77c4e61c2c0c28ce2629e7e5f4c1e"
+    relationship: "builds-on"
+    note: >-
+      Formalised GRH for Dirichlet L-functions. This repository imports its Main module and uses
+      the single theorem LFunction_eq_zero_re_of_isPrimitive to discharge the GRH hypothesis. The
+      Challenge does not import it; only the Solution does.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/6bc2f7490a49cc0258406ffb675483f4318a04b5/FormalConjectures/Wikipedia/IdonealCompleteness.lean"
+    relationship: "adapts"
+    note: >-
+      Source of the formal statement; the entry leaves the theorem as sorry. This repository
+      supplies a proof of the same statement but does not integrate with that project.
+
+status:
+  scope: >-
+    Formalized: for every natural number n, IsIdoneal n implies n is in the explicit 65-element
+    list (Idoneal.idoneal_numbers_completeness), unconditionally in the statement, by splitting at
+    144,000,000: kernel-checked finite sieve below, explicit zero-sum argument against GRH above.
+    Also formalized: the same statement with GRH as an explicit hypothesis
+    (Idoneal.idoneal_numbers_completeness_of_grh). GRH itself is not proved here; it is imported
+    from the pinned external formalization. NOT formalized: that IsIdoneal agrees with Euler's
+    original definition through x^2 + n y^2; that the listed 65 numbers are themselves idoneal
+    (the converse direction); anything about class groups.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - "Idoneal.idoneal_numbers_completeness"
+    - "Idoneal.idoneal_numbers_completeness_of_grh"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Anthropic Claude (versions varied by session and were not recorded)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: the Lean proofs, the table generators in scripts/ and this metadata were
+        produced largely by AI coding agents working from a written specification and briefs by
+        the human maintainer, with Lean builds run on a remote machine. Lean's kernel checking is
+        the only mechanical validation of the proofs.
+      prompting_notes: "Task briefs fixed the target statement, the toolchain, and the ban on sorry and native_decide."
+  notes: >-
+    The maintainer directed the work, chose the target statement and the dependencies, and is
+    responsible for the repository. The maintainer did not independently re-derive or line-by-line
+    review the Lean proofs. The informal proof architecture described in the README was written
+    from the module documentation and the Lean sources by an AI agent.
+
+fidelity:
+  divergences: >-
+    The statement is the formal-conjectures statement, with the docstring prose and attributes
+    removed. IsIdoneal is the elementary characterisation (n > 0 and n is not ab + bc + ac with
+    0 < a < b < c), not Euler's original definition; the equivalence is classical and not
+    formalized here. The proof uses GRH from an external formalization; the compared theorem
+    itself has no hypothesis.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    No human or independent review of the proofs has been performed. The statement was compared
+    textually (after stripping comments and attributes) with the upstream file at the pinned
+    commit. Lean compilation, axiom printing and Comparator were not run when this metadata was
+    written; an earlier development build of the same sources reported axioms propext,
+    Classical.choice and Quot.sound only.
+
+alignment:
+  namespace: "Idoneal"
+  statements:
+    - source: "formal-conjectures: Wikipedia/IdonealCompleteness.lean, idoneal_numbers_completeness"
+      lean: "Idoneal.idoneal_numbers_completeness"
+      module: "IdonealChallenge"
+      status: "proved"
+      note: >-
+        Statement identical to upstream apart from attributes and docstrings. Proved in
+        IdonealCompleteness.Completeness (imported by IdonealSolution).
+
+acknowledgements: >-
+  Mathlib, TauCeti and the leanprover-community/riemann-hypothesis formalization (GRH), on which the
+  proof builds; the formal-conjectures project for the formal statement.
