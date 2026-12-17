@@ -1,6 +1,18 @@
 # idoneal-completeness
 
-A Lean 4 formalization that Euler's list of 65 idoneal numbers is complete.
+Lean 4 source for a one-way theorem about Euler's list of 65 idoneal numbers: every natural number
+that satisfies `IsIdoneal` (defined below) is in the list. The converse is not proved here.
+
+* **Dependency.** The statement has no hypothesis, but the proof is not self-contained. It applies
+  the theorem `LFunction_eq_zero_re_of_isPrimitive`, the Generalized Riemann Hypothesis (GRH) for
+  Dirichlet L-functions, from the external pinned
+  [riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis/tree/a958c7e2a0d77c4e61c2c0c28ce2629e7e5f4c1e)
+  repository. This repository contains no new proof of GRH. The step is in
+  [`IdonealCompleteness/Completeness.lean`](IdonealCompleteness/Completeness.lean); the pins are under
+  [Inputs](#inputs).
+* **Build versus independent check.** This is a release of the source, not a verification claim. A
+  private staged `lake build` returned exit status zero for every batch. No independent replay of
+  the full proof has completed: a Comparator run timed out without a verdict. See [Status of checks](#status-of-checks).
 
 ```lean
 namespace Idoneal
@@ -16,28 +28,29 @@ theorem idoneal_numbers_completeness :
     ∀ n : ℕ, IsIdoneal n → n ∈ knownIdonealNumbers
 ```
 
-The statement has no hypothesis. The proof is not self-contained: it uses the Generalized
-Riemann Hypothesis (GRH) for Dirichlet L-functions from a separate, pinned formalization (see
-"Inputs"). The repository also contains `Idoneal.idoneal_numbers_completeness_of_grh`, the same
-theorem with GRH as an explicit hypothesis.
+The repository also contains `Idoneal.idoneal_numbers_completeness_of_grh`, the same theorem with
+GRH as an explicit hypothesis.
 
 ## What is and is not claimed
 
 * **Claimed:** the Lean files in this repository state and prove the theorem above, relative to
   the pinned dependencies. Whether they do is for Lean to say; see "Status of checks".
-* **Not claimed:** novelty or priority. The result is known: Weinberger (1973) proved the
-  completeness of the list under GRH, and the formal-conjectures project already states this
-  theorem. This repository is a formal proof of a known statement by a route that does not
-  formalize Weinberger's argument. No literature search for the route has been made, so whether
+* **Not claimed:** novelty or priority. The statement is a known consequence of GRH, based
+  on Weinberger (1973) and Kani (2011, Corollary 23), as cited in the formal-conjectures entry,
+  which already states this theorem. This repository is a formal proof of a known statement by a
+  route that does not formalize those arguments. No literature search for the route has been made, so whether
   the route is new is unknown.
 * **Not formalized:** that `IsIdoneal` agrees with Euler's original definition (every integer with
   exactly one representation `x² + n y²`, `gcd(x, n y) = 1`, is a prime power or twice a prime
   power). `IsIdoneal` is the elementary characterization used by the formal-conjectures entry,
   and is the definition here. Also not formalized: that the 65 listed numbers are idoneal
   (the converse inclusion), and anything about class groups.
-* **Not proved here:** GRH. It is imported as a theorem from an external formalization. If that
-  development were wrong or its statement were not what its name says, the unconditional theorem
-  here would not be established. `idoneal_numbers_completeness_of_grh` does not depend on it.
+* **Not proved here:** GRH. If the external development were wrong or its statement were not what
+  its name says, the unconditional theorem here would not be established.
+  `idoneal_numbers_completeness_of_grh` takes GRH as a hypothesis instead of applying the external
+  theorem, so its proof does not rest on that theorem. Its module tree still imports the
+  dependency's `Main` module through `IdonealCompleteness/AnalyticGRH.lean`, so building the
+  project, the conditional theorem included, still requires the dependency.
 
 ## Proof architecture
 
@@ -102,32 +115,66 @@ not to clash with the top-level names used by the GRH dependency (`Lib`, `New`, 
 
 ## Building
 
-```
-lake exe cache get   # optional, fetches prebuilt Mathlib
+The pinned Lean toolchain and the pinned dependencies (see "Inputs") must already be available. The
+private build on the frozen base (see "Status of checks") used the target groups listed below, in
+this order. Each line shows one group as a plain `lake build` command; the lines are not a
+transcript of the invocations that were run.
+
+```bash
 lake build IdonealChallenge
-lake build IdonealCompleteness IdonealSolution
+lake build IdonealCompleteness.GapChunk0
+lake build IdonealCompleteness.GapChunk1 IdonealCompleteness.GapChunk2 IdonealCompleteness.GapChunk3
+lake build IdonealCompleteness.GapChunk4 IdonealCompleteness.GapChunk5 IdonealCompleteness.GapChunk6
+lake build IdonealCompleteness.GapChunk7 IdonealCompleteness.GapChunk8 IdonealCompleteness.GapChunk9
+lake build IdonealCompleteness.GapChunk10 IdonealCompleteness.GapChunk11 IdonealCompleteness.GapChunk12
+lake build IdonealCompleteness.GapChunk13 IdonealCompleteness.GapChunk14
+lake build IdonealSolution
+lake build IdonealChallenge IdonealSolution
 ```
 
-The 15 gap modules are large: each is a long `decide +kernel` run, and the development log
-recorded roughly 4 to 5 GB of memory and 5 to 8 minutes per module, so build them with limited
-parallelism (for example `lake build -j 3 IdonealCompleteness.GapChunk0 ...`). Building `Main` of the GRH
-dependency is also required and is far larger than this repository.
-`IdonealCompleteness/PrintAxioms.lean` prints the axioms of the main theorems.
+The 15 gap modules are built in batches of at most three because they are large: each is a long
+`decide +kernel` run, and the development log recorded roughly 4 to 5 GB of memory and 5 to 8
+minutes per module. Those figures come from that log, not from this sequence. The last group
+repeats both targets. Building `Main` of the GRH dependency is also required and is far larger than
+this repository.
+
+These were staged builds with the dependencies already in place. They are not a timing from a clean
+checkout and not an independent replay, and running them does not verify a Palomar entry.
+
+`IdonealCompleteness/PrintAxioms.lean` prints the axioms of the main theorems. It is not one of the
+targets named above.
 
 ## Status of checks
 
-When this snapshot was prepared:
+The frozen base for the build and Comparator results below is commit
+`ea3e4a4949595595897cf1a884b54053fd1db4d6`. The revision that carries this text changes only
+`README.md` and `formalization.yaml` relative to that base. The results are for the base, not for
+that revision.
+
+Private results on the frozen base:
+
+* **Build.** `lake build` returned exit status zero for all nine target groups listed under "Building". This
+  is a build, not an independent check. `IdonealChallenge` contains an intentional `sorry`: it is the
+  statement stub that Comparator compares against, not an omission in the Solution.
+* **Comparator: no verdict.** The last private Comparator run, on Linux, timed out at 8,247 seconds.
+  The sampled peak memory of the monitored process group was 85.98 GiB and the solution export was
+  4,873,740,417 bytes. The second kernel did not run. These numbers describe that one run and are
+  not hardware sizing.
+* **Not done.** No Palomar workflow has run and nothing is registered. No independent replay of
+  the full proof has completed, and no peer review is claimed.
+
+Earlier offline checks, on the source snapshot as it was packaged (no rerun is reported here):
 
 * Run: Palomar's offline submission-contract checks (module header and line limits, `formalization.yaml`,
   `comparator.json`, licence text, manifest pins, no compiled artifacts), a textual comparison of the
   Challenge definitions and statement with the upstream formal-conjectures file at the pinned commit, a
   scan of the proof modules for `sorry`, `admit`, `native_decide`, `unsafe` and `axiom`, and
   regeneration of the finite-range tables with `scripts/`, compared byte for byte with the committed files.
-* **Not run by the preparer:** `lake build`, `#print axioms`, Comparator, or any second kernel. An
-  earlier development build of the same proofs (inside a checkout of the GRH repository, before
-  the module renaming described below) reported axioms `propext`, `Classical.choice` and `Quot.sound` only
-  for `idoneal_numbers_completeness`, `idoneal_numbers_completeness_of_grh` and
-  `idoneal_mem_known_of_le_144M`. That report is not reproduced here.
+* **Axioms.** An earlier development build of the same proofs (inside a checkout of the GRH
+  repository, before the module renaming described below) reported axioms `propext`,
+  `Classical.choice` and `Quot.sound` only for `idoneal_numbers_completeness`,
+  `idoneal_numbers_completeness_of_grh` and `idoneal_mem_known_of_le_144M`. That report is not
+  reproduced here.
 * `lake-manifest.json` was assembled by hand from the manifest of the GRH pin, not produced by `lake update`.
 
 ## Relation to the development sources
@@ -149,10 +196,13 @@ is not published). They are unchanged except:
 
 The repository is maintained by a human (listed in `formalization.yaml`), who chose the target and the
 dependencies and is responsible for it. The Lean proofs, the generator scripts and this text were
-produced largely by AI coding agents (Anthropic Claude models, versions not recorded) working from
-written briefs. The human maintainer has not independently reviewed the proofs line by line. No
-reviewer has checked the mathematical content. Authors and maintainers in the metadata are people;
-the AI tools are credited in `automation` in `formalization.yaml`.
+produced largely by AI coding agents (Anthropic Claude models in Claude Code) working from written
+briefs. The recorded development sessions include Claude Opus 5.5 and Claude Sonnet 5.5, and the
+current documentation revision uses Claude Fable 5.2; this is not an exhaustive account of the
+models used. AI development and documentation work is not peer review, and no peer review is
+claimed. The human maintainer has not independently reviewed the proofs line by line. Authors and
+maintainers in the metadata are people; the AI tools are credited in `automation` in
+`formalization.yaml`.
 
 ## Licence
 

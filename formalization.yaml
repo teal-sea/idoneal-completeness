@@ -18,8 +18,9 @@ project:
     leanprover-community/riemann-hypothesis (theorem LFunction_eq_zero_re_of_isPrimitive), so the
     unconditional theorem is only as strong as that dependency. The repository also contains the
     version conditional on GRH as an explicit hypothesis. No novelty or priority is claimed: the
-    theorem is known (Weinberger 1973, conditional on GRH) and this is a formalization of the
-    statement by a different route.
+    theorem is a known consequence of GRH, based on Weinberger (1973) and Kani (2011,
+    Corollary 23) as cited in formal-conjectures, and this is a formalization of the statement by
+    a different route.
   authors:
     - "teal-sea"
   license: "Apache-2.0"
@@ -49,10 +50,13 @@ sources:
     relationship: "independently-proves"
     note: >-
       Weinberger proved, assuming GRH, that the class group of Q(sqrt(-d)) does not have exponent
-      2 once d > 5460 (cited as in the formal-conjectures entry). The Lean proof here does not
-      formalise his argument. It reaches the completeness statement by a different route (finite
-      sieve plus an explicit zero-sum contradiction with GRH). The relationship is recorded as
-      independently-proves for the same result; no priority is claimed.
+      2 once d > 5460 (cited as in the formal-conjectures entry). That is the class group
+      statement, not the completeness statement by itself: completeness of the list is a known
+      consequence of GRH based on this paper together with Kani (2011, Corollary 23), listed
+      below. The Lean proof here does not formalise that argument. It reaches the completeness
+      statement by a different route (finite sieve plus an explicit zero-sum contradiction with
+      GRH). The relationship is recorded as independently-proves for that combined known result,
+      not as a claim that this paper alone proves it; no priority is claimed.
   - title: "Idoneal numbers and some generalizations"
     type: "paper"
     authors:
@@ -106,7 +110,10 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Anthropic Claude (versions varied by session and were not recorded)"]
+      models:
+        - "Claude Opus 5.5 (recorded development sessions)"
+        - "Claude Sonnet 5.5 (recorded development sessions)"
+        - "Claude Fable 5.2 (current documentation revision)"
       framework: "Claude Code"
       tool_setup: >-
         AI-assisted: the Lean proofs, the table generators in scripts/ and this metadata were
@@ -118,7 +125,9 @@ automation:
     The maintainer directed the work, chose the target statement and the dependencies, and is
     responsible for the repository. The maintainer did not independently re-derive or line-by-line
     review the Lean proofs. The informal proof architecture described in the README was written
-    from the module documentation and the Lean sources by an AI agent.
+    from the module documentation and the Lean sources by an AI agent. The model list is taken
+    from the recorded Claude Code sessions and is not an exhaustive account of the models used.
+    AI development and documentation work is not peer review, and no peer review is claimed.
 
 fidelity:
   divergences: >-
@@ -132,11 +141,19 @@ review:
   status: "unchecked"
   reviewers: []
   notes: >-
-    No human or independent review of the proofs has been performed. The statement was compared
+    No independent replay of the full proof has completed, and no peer review is claimed. The
+    statement was compared
     textually (after stripping comments and attributes) with the upstream file at the pinned
-    commit. Lean compilation, axiom printing and Comparator were not run when this metadata was
-    written; an earlier development build of the same sources reported axioms propext,
-    Classical.choice and Quot.sound only.
+    commit, on the source snapshot as it was packaged. On the frozen base commit
+    ea3e4a4949595595897cf1a884b54053fd1db4d6, a private staged lake build of the nine target
+    groups listed in the README returned exit status zero for every group; this is a build, not
+    an independent check. The last private Comparator run, on Linux, timed out at 8,247 seconds with no verdict,
+    and the second kernel did not run. No Palomar workflow has run and nothing is registered.
+    Axiom printing is not reproduced here; an earlier development build of the same sources
+    reported axioms propext, Classical.choice and Quot.sound only. The Challenge module contains
+    one intentional sorry (the statement stub); it is not an omission in the Solution. The
+    revision carrying this metadata changes only README.md and formalization.yaml relative to
+    that base, and the results above are for the base.
 
 alignment:
   namespace: "Idoneal"
