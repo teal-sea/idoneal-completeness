@@ -38,8 +38,7 @@ GRH as an explicit hypothesis.
 * **Not claimed:** novelty or priority. The statement is a known consequence of GRH, based
   on Weinberger (1973) and Kani (2011, Corollary 23), as cited in the formal-conjectures entry,
   which already states this theorem. This repository is a formal proof of a known statement by a
-  route that does not formalize those arguments. No literature search for the route has been made, so whether
-  the route is new is unknown.
+  route that does not formalize those arguments.
 * **Not formalized:** that `IsIdoneal` agrees with Euler's original definition (every integer with
   exactly one representation `x² + n y²`, `gcd(x, n y) = 1`, is a prime power or twice a prime
   power). `IsIdoneal` is the elementary characterization used by the formal-conjectures entry,
@@ -51,6 +50,10 @@ GRH as an explicit hypothesis.
   theorem, so its proof does not rest on that theorem. Its module tree still imports the
   dependency's `Main` module through `IdonealCompleteness/AnalyticGRH.lean`, so building the
   project, the conditional theorem included, still requires the dependency.
+
+### Earlier Lean formalizations
+
+Earlier Lean formalizations include [LW56e2/Idoneal-Completeness](https://github.com/LW56e2/Idoneal-Completeness/tree/1d34517dcd0bf8c63b3def11d71023dd7de84953), which uses a zero-free half-plane, and [Steven Enamakel’s weinberger-grh](https://github.com/senamakel/weinberger-grh/tree/5d3c42b16ab217a82fcfe74e75cd7ddc65ce7c66), which uses GRH and a split-prime argument. Both also cover the converse. This project focuses on containment. It uses `decide +kernel` to check a sieve through 144,000,000 and a pinned GRH theorem for larger inputs. We make no claim of priority for the method.
 
 ## Proof architecture
 
@@ -83,7 +86,8 @@ argument work. The finite part had to be pushed up to this point.
 
 ## Inputs
 
-All pinned in `lakefile.toml` and `lake-manifest.json` by full commit SHA; none is vendored.
+The Lean version is specified in `lean-toolchain`. The Lake packages are pinned by full commit SHA
+in `lakefile.toml` and `lake-manifest.json`. None is vendored.
 
 | Input | Pin | Used for |
 |---|---|---|
@@ -148,7 +152,7 @@ targets named above.
 
 The frozen base for the build and Comparator results below is commit
 `ea3e4a4949595595897cf1a884b54053fd1db4d6`. The revision that carries this text changes only
-`README.md` and `formalization.yaml` relative to that base. The results are for the base, not for
+`README.md`, `formalization.yaml` and `NOTICE` relative to that base. The results are for the base, not for
 that revision.
 
 Private results on the frozen base:

@@ -13,8 +13,8 @@ Third-party material in this repository
   docstring prose removed; new docstrings). Copyright 2026 The Formal Conjectures Authors,
   Apache License, Version 2.0.
 
-Dependencies (used through Lake, not copied into this repository), all pinned by full commit SHA
-in lake-manifest.json:
+The Lean version is specified in `lean-toolchain`. Lake package revisions are pinned by commit in
+`lake-manifest.json`. These dependencies are not vendored here.
 
 * Lean 4 (https://github.com/leanprover/lean4), Apache License, Version 2.0.
 * Mathlib (https://github.com/leanprover-community/mathlib4) and its dependencies batteries, aesop,
